@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing do site | Dr. Raí Paschoto</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: conversa entre amigos, mas com a seriedade de um briefing de agência.
+IDEA: um questionário de alfaiate — medidas tiradas para o site sob medida.
+PICTURE: o próprio formulário, em blocos curtos com opções de toque.
+COLOUR/TYPE: preto quente, marfim, champanhe; Cormorant + Manrope, igual ao site.
+LAYOUT: uma coluna, barra de progresso fixa, botão final para o WhatsApp.
+*/
+:root{--bg:#0e0c0b;--card:#1a1613;--card2:#211c18;--line:rgba(236,224,205,.13);--ink:#f3ede4;--mute:#b9ae9f;--dim:#8d8376;--gold:#d6b98c;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:max(30px,env(safe-area-inset-bottom))}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(680px,100% - 36px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:20;background:rgba(14,12,11,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 0 10px;padding-top:max(12px,env(safe-area-inset-top))}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute)}
+.top b{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--ink)}
+.bar{height:2px;background:var(--line);margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s}
+header.hero{padding:48px 0 26px}
+.sig{font-family:'Pinyon Script',cursive;color:var(--gold);font-size:40px;line-height:1}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,9vw,56px);line-height:1.05;margin:14px 0 14px;text-wrap:balance}
+h1 em{color:var(--gold)}
+.lead{color:var(--mute);font-size:16.5px}
+.note{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+section.blk{margin-top:26px;padding:24px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.blk h2{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.1;display:flex;gap:12px;align-items:baseline}
+.blk h2 span{font-size:15px;font-family:var(--sans);color:var(--gold);font-weight:700}
+.blk>p{color:var(--dim);font-size:14px;margin-top:6px}
+.q{margin-top:22px}
+.q>label,.q>.lbl{display:block;font-weight:600;font-size:15.5px;margin-bottom:9px}
+.q small{display:block;color:var(--dim);font-weight:400;font-size:13px;margin-top:2px}
+input[type=text],input[type=url],textarea{width:100%;font:16px/1.45 var(--sans);color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;transition:border-color .25s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+::placeholder{color:#6f675d}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;user-select:none}
+.chips input:checked+span{background:var(--gold);border-color:var(--gold);color:#17120c;font-weight:600}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.send{margin-top:30px;padding:26px 20px;border-radius:22px;border:1px solid rgba(214,185,140,.3);background:radial-gradient(120% 140% at 0 0,rgba(214,185,140,.16),transparent 60%),var(--card);text-align:center}
+.send h2{font-family:var(--serif);font-weight:500;font-size:30px}
+.send p{color:var(--mute);font-size:14.5px;margin:8px 0 18px}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;border:0;font:600 15.5px var(--sans);cursor:pointer;text-decoration:none}
+.btn-gold{background:linear-gradient(135deg,#ecd8b4,#cba771 55%,#b08850);color:#17120c;box-shadow:0 10px 34px -10px rgba(214,185,140,.55)}
+.btn-ghost{margin-top:10px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:20px;height:20px}
+.status{margin-top:12px;font-size:13px;color:var(--gold);min-height:18px}
+.saved{font-size:12px;color:var(--dim)}
+footer{text-align:center;color:var(--dim);font-size:12.5px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><b>Briefing do site</b><span class="saved" id="saved">Respostas salvas neste aparelho</span></div><div class="wrap bar"><i id="prog"></i></div></div>
+
+<main class="wrap">
+<header class="hero">
+  <div class="sig">Raí Paschoto</div>
+  <h1>Seu site, feito <em>sob medida.</em></h1>
+  <p class="lead">Raí, essas perguntas são pra o site ficar com a sua cara de verdade e trazer os pacientes certos. Leva uns 10 minutos. Quase tudo é só tocar nas opções.</p>
+  <div class="note"><b>Pode responder com calma:</b> o que você digitar fica salvo neste celular, dá pra fechar e continuar depois. Pulou alguma? Sem problema, responde o que souber. No fim, é só tocar em <b>Enviar pelo WhatsApp</b>.</div>
+</header>
+
+<form id="f" autocomplete="off">
+
+<section class="blk" data-t="Sobre você">
+  <h2><span>01</span>Sobre você</h2><p>Para a seção “Quem cuida do seu sorriso”.</p>
+  <div class="q"><label for="nome">Como você quer ser chamado no site?</label><input type="text" id="nome" name="Nome no site" placeholder="Ex.: Dr. Raí Paschoto"></div>
+  <div class="q"><label for="form">Formação, especializações e cursos que quer mostrar<small>Faculdade, ano, pós, cursos de lentes/estética, congressos…</small></label><textarea id="form" name="Formação e cursos"></textarea></div>
+  <div class="q"><label for="anos">Há quanto tempo atua? E quantos sorrisos com lentes você já fez, mais ou menos?</label><input type="text" id="anos" name="Tempo de atuação e nº de casos" placeholder="Ex.: 6 anos, +300 sorrisos"></div>
+  <div class="q"><label for="hist">Por que você escolheu a odontologia estética? Tem alguma história que te marcou?<small>Isso é o que mais conecta o paciente com você.</small></label><textarea id="hist" name="Sua história"></textarea></div>
+  <div class="q"><label for="frase">Uma frase que resume o seu trabalho</label><input type="text" id="frase" name="Frase/lema" placeholder="Ex.: “Dente com cara de dente.”"></div>
+</section>
+
+<section class="blk" data-t="Atendimento">
+  <h2><span>02</span>Atendimento</h2>
+  <div class="q"><label for="end1">Endereço em Vitória da Conquista (e nome da clínica)</label><input type="text" id="end1" name="Endereço Vitória da Conquista"></div>
+  <div class="q"><label for="end2">Endereço em Salvador (e nome do local)</label><input type="text" id="end2" name="Endereço Salvador"></div>
+  <div class="q"><label for="agenda">Como funciona sua agenda entre as duas cidades?</label><input type="text" id="agenda" name="Agenda nas cidades" placeholder="Ex.: Salvador 1 semana por mês"></div>
+  <div class="q"><span class="lbl">Atende outras cidades ou pacientes de fora?</span><div class="chips" data-name="Pacientes de fora">
+    <label><input type="radio" name="fora" value="Sim, vem gente de fora"><span>Sim, vem gente de fora</span></label>
+    <label><input type="radio" name="fora" value="Pouco"><span>Pouco</span></label>
+    <label><input type="radio" name="fora" value="Não"><span>Não</span></label></div></div>
+  <div class="q"><span class="lbl">A avaliação é…</span><div class="chips" data-name="Avaliação">
+    <label><input type="radio" name="aval" value="Gratuita"><span>Gratuita</span></label>
+    <label><input type="radio" name="aval" value="Paga"><span>Paga</span></label>
+    <label><input type="radio" name="aval" value="Paga, abatida no tratamento"><span>Paga, abatida no tratamento</span></label></div></div>
+  <div class="q"><span class="lbl">Formas de pagamento</span><div class="chips" data-name="Pagamento">
+    <label><input type="checkbox" value="Pix"><span>Pix</span></label>
+    <label><input type="checkbox" value="Cartão parcelado"><span>Cartão parcelado</span></label>
+    <label><input type="checkbox" value="Boleto/crediário"><span>Boleto/crediário</span></label>
+    <label><input type="checkbox" value="Financiamento"><span>Financiamento</span></label>
+    <label><input type="checkbox" value="Desconto à vista"><span>Desconto à vista</span></label></div></div>
+  <div class="q"><label for="zap">Quem responde o WhatsApp? O número da bio é o certo pro site?</label><input type="text" id="zap" name="Quem atende o WhatsApp" placeholder="Ex.: Secretária Ana, (77) 99863-3063"></div>
+</section>
+
+<section class="blk" data-t="Tratamentos">
+  <h2><span>03</span>Tratamentos</h2>
+  <div class="q"><span class="lbl">O que você faz? Marque tudo</span><div class="chips" data-name="Tratamentos que faz">
+    <label><input type="checkbox" value="Lentes em resina"><span>Lentes em resina</span></label>
+    <label><input type="checkbox" value="Lentes/facetas em porcelana"><span>Lentes em porcelana</span></label>
+    <label><input type="checkbox" value="Clareamento"><span>Clareamento</span></label>
+    <label><input type="checkbox" value="Gengivoplastia"><span>Gengivoplastia</span></label>
+    <label><input type="checkbox" value="Restaurações estéticas"><span>Restaurações estéticas</span></label>
+    <label><input type="checkbox" value="Harmonização orofacial"><span>Harmonização orofacial</span></label>
+    <label><input type="checkbox" value="Ortodontia/alinhadores"><span>Ortodontia / alinhadores</span></label>
+    <label><input type="checkbox" value="Implantes"><span>Implantes</span></label>
+    <label><input type="checkbox" value="Clínica geral"><span>Clínica geral</span></label></div></div>
+  <div class="q"><span class="lbl">O site deve falar…</span><div class="chips" data-name="Foco do site">
+    <label><input type="radio" name="foco" value="Só de lentes em resina"><span>Só de lentes em resina</span></label>
+    <label><input type="radio" name="foco" value="Lentes em destaque + outros tratamentos"><span>Lentes em destaque + outros</span></label></div></div>
+  <div class="q"><label for="trat">O que mais você quer vender nos próximos meses?</label><input type="text" id="trat" name="Prioridade de vendas"></div>
+</section>
+
+<section class="blk" data-t="Procedimento">
+  <h2><span>04</span>O procedimento</h2><p>Para responder as dúvidas do paciente com as suas palavras.</p>
+  <div class="q"><label for="tempo">Quanto tempo dura a sessão, em média? Quantos dentes costuma fazer?</label><input type="text" id="tempo" name="Tempo e nº de dentes"></div>
+  <div class="q"><span class="lbl">Precisa desgastar o dente?</span><div class="chips" data-name="Desgaste">
+    <label><input type="radio" name="desg" value="Geralmente não"><span>Geralmente não</span></label>
+    <label><input type="radio" name="desg" value="Mínimo, em alguns casos"><span>Mínimo, em alguns casos</span></label>
+    <label><input type="radio" name="desg" value="Depende muito"><span>Depende muito</span></label></div></div>
+  <div class="q"><span class="lbl">Usa anestesia?</span><div class="chips" data-name="Anestesia">
+    <label><input type="radio" name="anest" value="Não costuma"><span>Não costuma</span></label>
+    <label><input type="radio" name="anest" value="Às vezes"><span>Às vezes</span></label>
+    <label><input type="radio" name="anest" value="Sempre"><span>Sempre</span></label></div></div>
+  <div class="q"><label for="dura">Quanto tempo as lentes duram, pelo que você orienta? A cada quanto tempo é a manutenção?</label><input type="text" id="dura" name="Durabilidade e manutenção"></div>
+  <div class="q"><span class="lbl">Oferece garantia ou retorno incluso?</span><div class="chips" data-name="Garantia">
+    <label><input type="radio" name="gar" value="Sim"><span>Sim</span></label>
+    <label><input type="radio" name="gar" value="Não"><span>Não</span></label></div>
+    <input type="text" id="gardet" name="Detalhe da garantia" placeholder="Se sim, como funciona?" style="margin-top:10px"></div>
+</section>
+
+<section class="blk" data-t="Paciente">
+  <h2><span>05</span>Seu paciente</h2>
+  <div class="q"><span class="lbl">Quem mais te procura?</span><div class="chips" data-name="Perfil dos pacientes">
+    <label><input type="checkbox" value="Mulheres"><span>Mulheres</span></label>
+    <label><input type="checkbox" value="Homens"><span>Homens</span></label>
+    <label><input type="checkbox" value="18 a 30 anos"><span>18 a 30</span></label>
+    <label><input type="checkbox" value="30 a 45 anos"><span>30 a 45</span></label>
+    <label><input type="checkbox" value="45+ anos"><span>45+</span></label></div></div>
+  <div class="q"><label for="duv">Quais as 3 perguntas que você mais recebe no WhatsApp?</label><textarea id="duv" name="Dúvidas mais frequentes"></textarea></div>
+  <div class="q"><label for="obj">O que faz o paciente desistir ou adiar? (medo, preço, “vai ficar artificial”…)</label><textarea id="obj" name="Objeções"></textarea></div>
+</section>
+
+<section class="blk" data-t="Diferenciais">
+  <h2><span>06</span>Seus diferenciais</h2>
+  <div class="q"><label for="dif">Por que o paciente deveria escolher você e não outro dentista?</label><textarea id="dif" name="Diferenciais"></textarea></div>
+  <div class="q"><label for="ref">Dentistas ou sites que você admira e acha bonito<small>Pode mandar o @ do Instagram ou o link.</small></label><input type="text" id="ref" name="Referências que admira"></div>
+  <div class="q"><label for="sel">Prêmios, entrevistas, cursos que ministra, algo que dê credibilidade?</label><input type="text" id="sel" name="Credibilidade extra"></div>
+</section>
+
+<section class="blk" data-t="Materiais">
+  <h2><span>07</span>Fotos e depoimentos</h2>
+  <div class="q"><span class="lbl">Os pacientes dos antes e depois autorizaram usar a imagem no site?</span><div class="chips" data-name="Autorização de imagem">
+    <label><input type="radio" name="autz" value="Sim, todos assinam termo"><span>Sim, todos assinam termo</span></label>
+    <label><input type="radio" name="autz" value="Alguns"><span>Alguns</span></label>
+    <label><input type="radio" name="autz" value="Preciso ver"><span>Preciso ver</span></label></div></div>
+  <div class="q"><span class="lbl">O que você já tem pronto? Marque tudo</span><div class="chips" data-name="Materiais disponíveis">
+    <label><input type="checkbox" value="Retrato profissional meu"><span>Retrato profissional meu</span></label>
+    <label><input type="checkbox" value="Fotos do consultório"><span>Fotos do consultório</span></label>
+    <label><input type="checkbox" value="Vídeos de procedimento"><span>Vídeos de procedimento</span></label>
+    <label><input type="checkbox" value="Vídeos de depoimento"><span>Vídeos de depoimento</span></label>
+    <label><input type="checkbox" value="Prints de depoimentos"><span>Prints de depoimentos</span></label>
+    <label><input type="checkbox" value="Logo"><span>Logo</span></label></div></div>
+  <div class="q"><label for="goo">Tem perfil no Google com avaliações? Manda o link</label><input type="url" id="goo" name="Google Meu Negócio" placeholder="https://"></div>
+</section>
+
+<section class="blk" data-t="O site">
+  <h2><span>08</span>O site</h2>
+  <div class="q"><span class="lbl">Como o site deve passar a sensação?</span><div class="chips" data-name="Sensação do site">
+    <label><input type="checkbox" value="Sofisticado"><span>Sofisticado</span></label>
+    <label><input type="checkbox" value="Acolhedor"><span>Acolhedor</span></label>
+    <label><input type="checkbox" value="Moderno"><span>Moderno</span></label>
+    <label><input type="checkbox" value="Próximo, de amigo"><span>Próximo, de amigo</span></label>
+    <label><input type="checkbox" value="Técnico/científico"><span>Técnico</span></label></div></div>
+  <div class="q"><span class="lbl">Gostou do visual escuro com dourado da prévia?</span><div class="chips" data-name="Visual da prévia">
+    <label><input type="radio" name="vis" value="Amei, manter"><span>Amei, manter</span></label>
+    <label><input type="radio" name="vis" value="Prefiro claro"><span>Prefiro claro</span></label>
+    <label><input type="radio" name="vis" value="Usar as cores da minha marca"><span>Usar as cores da minha marca</span></label></div></div>
+  <div class="q"><span class="lbl">Quer um domínio próprio? (ex.: drraipaschoto.com.br)</span><div class="chips" data-name="Domínio próprio">
+    <label><input type="radio" name="dom" value="Sim"><span>Sim</span></label>
+    <label><input type="radio" name="dom" value="Já tenho um"><span>Já tenho um</span></label>
+    <label><input type="radio" name="dom" value="Não precisa"><span>Não precisa</span></label></div></div>
+  <div class="q"><label for="nao">Tem algo que você NÃO quer de jeito nenhum no site?</label><textarea id="nao" name="O que não quer"></textarea></div>
+  <div class="q"><label for="mais">Quer falar mais alguma coisa?</label><textarea id="mais" name="Observações"></textarea></div>
+</section>
+
+<div class="send">
+  <h2>Pronto, Raí!</h2>
+  <p>Toque abaixo para me mandar as respostas. Fotos, logo e vídeos você manda direto na conversa, depois da mensagem.</p>
+  <button type="button" class="btn btn-gold" id="enviar"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.1 5.5.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.3z"/></svg>Enviar pelo WhatsApp</button>
+  <button type="button" class="btn btn-ghost" id="copiar">Copiar respostas</button>
+  <div class="status" id="status" role="status"></div>
+</div>
+</form>
+<footer>Feito com carinho pelo Gabriel</footer>
+</main>
+
+<script>
+{
+const DEST='5571981053362';
+const KEY='briefing-rai-v1';
+const f=document.getElementById('f'),prog=document.getElementById('prog'),st=document.getElementById('status');
+
+// nomes para chips de checkbox
+document.querySelectorAll('.chips[data-name]').forEach(c=>c.querySelectorAll('input[type=checkbox]').forEach(i=>i.name=c.dataset.name));
+
+const fields=()=>[...f.querySelectorAll('input[type=text],input[type=url],textarea')];
+const groups=()=>[...f.querySelectorAll('.chips[data-name]')];
+
+function collect(){
+  const out=[];
+  f.querySelectorAll('section.blk').forEach(sec=>{
+    const items=[];
+    sec.querySelectorAll('.q').forEach(q=>{
+      const c=q.querySelector('.chips[data-name]');
+      if(c){const v=[...c.querySelectorAll('input:checked')].map(i=>i.value);if(v.length)items.push([c.dataset.name,v.join(', ')])}
+      q.querySelectorAll('input[type=text],input[type=url],textarea').forEach(i=>{const v=i.value.trim();if(v)items.push([i.name,v])});
+    });
+    if(items.length)out.push([sec.dataset.t,items]);
+  });
+  return out;
+}
+function text(){
+  const d=collect();
+  if(!d.length)return '';
+  return '*BRIEFING DO SITE — Dr. Raí Paschoto*\n\n'+d.map(([t,it])=>'*'+t.toUpperCase()+'*\n'+it.map(([k,v])=>'• '+k+': '+v).join('\n')).join('\n\n');
+}
+function progress(){
+  const total=fields().length+groups().length;
+  const done=fields().filter(i=>i.value.trim()).length+groups().filter(g=>g.querySelector('input:checked')).length;
+  prog.style.width=Math.round(done/total*100)+'%';
+}
+function save(){
+  try{
+    const s={};fields().forEach(i=>s[i.id]=i.value);
+    f.querySelectorAll('.chips input').forEach((i,n)=>s['c'+n]=i.checked);
+    localStorage.setItem(KEY,JSON.stringify(s));
+  }catch(e){document.getElementById('saved').textContent=''}
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;
+    fields().forEach(i=>{if(s[i.id]!=null)i.value=s[i.id]});
+    f.querySelectorAll('.chips input').forEach((i,n)=>{if(s['c'+n])i.checked=true});
+  }catch(e){}
+}
+load();progress();
+f.addEventListener('input',()=>{save();progress()});
+f.addEventListener('change',()=>{save();progress()});
+
+document.getElementById('enviar').addEventListener('click',()=>{
+  const t=text();
+  if(!t){st.textContent='Responde pelo menos uma pergunta antes de enviar 🙂';return}
+  window.open('https://wa.me/'+DEST+'?text='+encodeURIComponent(t),'_blank');
+  st.textContent='Abrindo o WhatsApp… Se não abrir, toque em “Copiar respostas” e cole na conversa.';
+});
+document.getElementById('copiar').addEventListener('click',async()=>{
+  const t=text();
+  if(!t){st.textContent='Ainda não tem resposta para copiar.';return}
+  try{await navigator.clipboard.writeText(t);st.textContent='Copiado! Agora é só colar na conversa do WhatsApp.'}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');st.textContent='Copiado! Agora é só colar na conversa do WhatsApp.'}catch(_){st.textContent='Não consegui copiar automaticamente.'}a.remove()}
+});
+}
+</script>
+</body>
+</html>
